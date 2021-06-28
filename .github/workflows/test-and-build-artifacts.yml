@@ -16,7 +16,7 @@
 name: Test, Build & Publish
 
 on:
-  on push:
+  push:
     branches:
       - master
 
