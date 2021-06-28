@@ -87,7 +87,7 @@ with open('README.rst', encoding='utf-8') as f:
 with open('changelog.rst', encoding='utf-8') as f:
     changelog = f.read()
 
-setup(name="watchdog",
+setup(name="rl_watchdog",
       version=version.VERSION_STRING,
       description="Filesystem events monitoring",
       long_description=readme + '\n\n' + changelog,

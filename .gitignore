@@ -41,4 +41,6 @@ htmlcov/
 # From virtualenv.
 include/
 lib/
+.py39/
+.py31[0-9]/
 /bootstrap.py
