@@ -18,7 +18,7 @@ name: Build & Publish
 on:
   pull_request:
     paths:
-      - ".github/workflows/build-and-publish.yml"
+      - ".github/workflows/build-artifacts.yml"
       - "setup.*"
 
   workflow_dispatch:
@@ -92,25 +92,3 @@ jobs:
           name: python-package-distributions
           path: dist
           retention-days: 4
-
-  publish:
-    needs:
-      - macos-built-distributions
-      - pure-built-distributions
-      - source-distribution
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download all the dists
-        uses: actions/download-artifact@v2
-        with:
-          name: python-package-distributions
-          path: dist/
-      - name: What will we publish?
-        run: ls -l dist
-      - name: Publish
-        if: github.event.inputs.branch != ''
-        uses: pypa/gh-action-pypi-publish@master
-        with:
-          user: __token__
-          password: ${{ secrets.PYPI_API_TOKEN }}
-          skip_existing: true
