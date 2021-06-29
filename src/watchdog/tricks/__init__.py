@@ -170,13 +170,17 @@ class AutoRestartTrick(Trick):
         self.process = None
 
     def start(self):
-        self.process = subprocess.Popen(self.command, preexec_fn=os.setsid)
+        # windows doesn't have setsid
+        self.process = subprocess.Popen(self.command, preexec_fn=getattr(os, 'setsid', None))
 
     def stop(self):
         if self.process is None:
             return
         try:
-            os.killpg(os.getpgid(self.process.pid), self.stop_signal)
+            if hasattr(os, 'getpgid') and hasattr(os, 'killpg'):
+                os.killpg(os.getpgid(self.process.pid), self.stop_signal)
+            else:
+                os.kill(self.process.pid, self.stop_signal)
         except OSError:
             # Process is already gone
             pass

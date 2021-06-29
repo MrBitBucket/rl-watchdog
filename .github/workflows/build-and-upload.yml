@@ -45,6 +45,7 @@ jobs:
         with:
           name: python-package-distributions
           path: ./wheelhouse/*.whl
+          retention-days: 4
 
   pure-built-distributions:
     name: Build pure wheels
@@ -68,6 +69,7 @@ jobs:
         with:
           name: python-package-distributions
           path: ./dist/*.whl
+          retention-days: 4
 
   source-distribution:
     name: Build source distribution
